@@ -2,11 +2,12 @@ package com.github.maayyu.personaldevproject.ai.entity;
 
 import java.time.Instant;
 
-import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.annotations.Generated;
+import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.generator.EventType;
 import org.hibernate.type.SqlTypes;
 
+import com.github.maayyu.personaldevproject.ai.dto.ProposedResult;
 import com.github.maayyu.personaldevproject.memo.entity.Memo;
 
 import jakarta.persistence.Column;
@@ -21,7 +22,6 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
-import tools.jackson.databind.JsonNode;
 
 @Entity
 @Table(name = "ai_processes")
@@ -46,7 +46,7 @@ public class AiProcess {
 
     @JdbcTypeCode(SqlTypes.JSON)
     @Column(name = "proposed_result", nullable = true)
-    private JsonNode proposedResult;
+    private ProposedResult proposedResult;
 
     @Column(name = "proposed_at", nullable = true)
     private Instant proposedAt;
@@ -93,7 +93,7 @@ public class AiProcess {
         return status;
     }
 
-    public JsonNode getProposedResult() {
+    public ProposedResult getProposedResult() {
         return proposedResult;
     }
 
