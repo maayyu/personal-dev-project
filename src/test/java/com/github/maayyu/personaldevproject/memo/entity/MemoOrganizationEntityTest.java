@@ -289,7 +289,7 @@ public class MemoOrganizationEntityTest {
 
     private Long saveInitialAiProcess(Memo memo) {
         entityManager.flush();
-        // AiProcess Entityは未実装。V1の必須項目を満たすINITIAL成功履歴を同一TXに準備する。
+        // DB制約検証用のINITIAL成功履歴を、直接SQLで同一TXに準備する。
         return ((Number) entityManager.createNativeQuery("""
                 INSERT INTO ai_processes (memo_id, process_type, status)
                 VALUES (:memoId, 'INITIAL', 'COMPLETED')
